@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: foliovault
+      POSTGRES_PASSWORD: foliovault
+      POSTGRES_DB: foliovault
+    ports:
+      - "127.0.0.1:${FOLIOVAULT_DB_PORT:-5436}:5432"
+    volumes:
+      - foliovault-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U foliovault"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  foliovault-data:
